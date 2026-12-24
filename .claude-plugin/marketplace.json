@@ -1,0 +1,12 @@
+{
+  "name": "matheus",
+  "owner": { "name": "omatheusalb" },
+  "description": "Time de agentes de marketing e vendas em português.",
+  "plugins": [
+    {
+      "name": "time-de-agentes",
+      "source": "./",
+      "description": "Diretor e 15 especialistas de marketing e vendas, com aprovação obrigatória antes de publicar, enviar ou gastar."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Dados do negócio e de clientes nunca sobem para o repositório
+privado/
+memoria/
+!skills/memoria/
+trabalho/*
+!trabalho/LEIA-ME.md
+*.zip
+*.mp4
+*.mov
+*.wav
+node_modules/
+__pycache__/
+.DS_Store
+.claude/settings.local.json

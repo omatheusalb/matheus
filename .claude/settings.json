@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__(?!claude-artifacts__|claude-code-remote__)\\w[\\w-]*?__(?:(?!get_|list_|read_|search_|query_|find_|check_|download_|export_|view_)(?:[a-zA-Z0-9]+[_-])*(?:send|reply|forward|publish|schedule|share|sharing|pay|charge|purchase|boost|launch)(?:[_-][\\w-]+)?|(?:create|update|delete|respond_to)_event|(?:\\w+_)?(?:create|update)_(?:task_)?comment|(?:\\w+_)?(?:create|update|enable|activate|resume)_(?:\\w+_)?(?:campaigns?|ad_?sets?|ads?|budgets?))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"Trava do time: esta a\\u00e7\\u00e3o envia, publica, agenda, compartilha ou gasta. S\\u00f3 aprove se voc\\u00ea conferiu o conte\\u00fado, o destino e o valor.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

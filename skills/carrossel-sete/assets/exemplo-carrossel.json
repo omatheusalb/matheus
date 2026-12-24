@@ -1,0 +1,12 @@
+{
+  "marca": { "fundo": "#F5F2EA", "texto": "#14181C", "destaque": "#0B6B5C", "apoio": "#E4DFD2", "fonte": "Inter", "assinatura": "@suamarca" },
+  "laminas": [
+    { "titulo": "O cliente não sumiu. Ninguém respondeu.", "capa": true },
+    { "titulo": "Ele perguntou às 20h", "texto": "Às 20h05 ele já tinha perguntado para outra empresa. Não por raiva. Por pressa." },
+    { "titulo": "1. Toda conversa tem dono", "texto": "Se todo mundo pode responder, ninguém se sente responsável por responder." },
+    { "titulo": "2. Todo combinado fica escrito", "texto": "Prazo, condição e promessa ficam onde a próxima pessoa consegue ler." },
+    { "titulo": "3. Toda conversa tem próximo passo", "texto": "Uma data, um nome e uma ação. Sem isso, virou espera." },
+    { "titulo": "Faça o teste agora", "lista": ["Abra o WhatsApp da empresa", "Conte as conversas sem resposta", "Escreva um dono em cada uma"] },
+    { "titulo": "Mande para quem cuida do atendimento", "texto": "Quantas conversas sem dono você encontrou? Conta nos comentários.", "final": true }
+  ]
+}
