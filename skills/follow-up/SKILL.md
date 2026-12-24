@@ -1,5 +1,5 @@
 ---
-name: follow-up-gnd
+name: follow-up
 description: "Escreve o próximo contato com cliente parado ou proposta sem resposta, sempre com um motivo novo, no canal certo. Use quando a pessoa disser 'follow-up', 'cliente sumiu', 'ninguém respondeu a proposta', 'como retomo essa conversa'."
 ---
 

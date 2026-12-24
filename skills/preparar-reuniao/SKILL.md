@@ -1,5 +1,5 @@
 ---
-name: preparar-reuniao-gnd
+name: preparar-reuniao
 description: "Prepara reunião, demonstração ou negociação em uma página: objetivo, fatos do cliente, perguntas SPIN, recomendação, trocas permitidas e fechamento. Use quando a pessoa disser 'preparar reunião com', 'tenho call amanhã', 'preparar negociação'."
 ---
 

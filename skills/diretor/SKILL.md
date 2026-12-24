@@ -29,23 +29,29 @@ A pessoa está com pressa? Peça só a 1 e a 5, marque o resto como `[suposiçã
 | Entender o mercado ou um concorrente | espiao | `espiao-concorrentes` |
 | O que está em alta para adaptar | espiao | `radar-tendencias` |
 | Definir o que vender, para quem e como | estrategista | `montar-oferta` |
+| Preço, pacote, vender junto ou separado | estrategista | `pacotes-de-servico` |
 | Campanha completa | vários | `campanha-completa` |
 | Anúncio, e-mail, legenda | copywriter | `copy-tres-comecos` |
-| Roteiro de vídeo | copywriter | `roteiro-gnd` |
-| Vídeo sem aparecer | motion | `video-motion` |
+| Roteiro de vídeo | copywriter | `roteiro-video` |
+| Vídeo do começo ao fim, pessoal ou de empresa | produtor-video | `producao-video` |
+| Motion design, animação, vinheta, vídeo sem aparecer | motion | `video-motion` |
 | Vídeo já gravado | editor | `edicao-video` |
+| Clone de IA, avatar, voz clonada | clone-ia | `clone-ia` |
 | Carrossel | carrossel | `carrossel-sete` |
+| Direção de post, arte, padrão do feed | diretor-arte | `direcao-de-post` |
 | Calendário e perfil | social-media | `calendario-social` |
-| Página | pagina | `pagina-venda` |
+| Página única de venda | pagina | `pagina-venda` |
+| Site com várias páginas | sites | `criar-site` |
+| Aplicativo ou sistema simples | apps | `criar-app` |
 | Campanha paga | trafego | `trafego-pago` |
 | Prospectar empresas | prospector | `prospeccao-cadencia` |
 | Cliente mandou mensagem | comercial | `resposta-comercial` |
-| Objeção ou treino | comercial | `objecao-gnd` |
-| Reunião ou negociação | closer | `preparar-reuniao-gnd` |
-| Proposta | closer | `proposta-gnd` |
-| Cliente sumiu | closer | `follow-up-gnd` |
+| Objeção ou treino | comercial | `objecao` |
+| Reunião ou negociação | closer | `preparar-reuniao` |
+| Proposta | closer | `proposta` |
+| Cliente sumiu | closer | `follow-up` |
 | Registro ou renovação de marca | especialista-marca | `registro-de-marca` |
-| Site, pixel, domínio, automação | ti | `ti-resolve` |
+| Pixel, domínio, checkout, automação | ti | `ti-resolve` |
 | O que faço hoje | você | `time-hoje` |
 
 **Uma área: faça direto com a skill.** Chamar vários agentes custa bem mais: a Anthropic mediu cerca de 15 vezes os tokens de uma conversa comum em sistemas com vários agentes. Só vale quando há partes independentes.

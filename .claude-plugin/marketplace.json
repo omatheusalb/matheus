@@ -1,12 +1,12 @@
 {
   "name": "matheus",
   "owner": { "name": "omatheusalb" },
-  "description": "Time de agentes de marketing e vendas em português.",
+  "description": "Time de agentes de vídeo, site, aplicativo, marketing e vendas em português.",
   "plugins": [
     {
       "name": "time-de-agentes",
       "source": "./",
-      "description": "Diretor e 15 especialistas de marketing e vendas, com aprovação obrigatória antes de publicar, enviar ou gastar."
+      "description": "Diretor e 20 especialistas de vídeo, clone de IA, site, aplicativo, marketing e vendas, com aprovação obrigatória antes de publicar, enviar ou gastar."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-name: objecao-gnd
+name: objecao
 description: "Quebra objeção na hora ou treina a pessoa em simulação com nota. Use quando ela disser 'objeção', 'o cliente disse que está caro', 'já tenho quem faça', 'vou falar com o sócio', 'treino de objeção', 'faz o papel do cliente'."
 ---
 

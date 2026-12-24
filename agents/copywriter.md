@@ -5,7 +5,7 @@ model: inherit
 color: pink
 skills:
   - copy-tres-comecos
-  - roteiro-gnd
+  - roteiro-video
   - memoria
 ---
 

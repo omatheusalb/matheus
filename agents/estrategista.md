@@ -1,11 +1,12 @@
 ---
 name: estrategista
-description: "Estrategista de oferta. Use para transformar meta em número de vendas e conversas, escolher o público, montar promessa, escopo, bônus, redutor de risco e motivo para agir agora."
+description: "Estrategista de oferta. Use para transformar meta em número de vendas e conversas, escolher o público, montar promessa, escopo, bônus, redutor de risco e motivo para agir agora. Também para catálogo e pacote de serviços, juntos ou separados, e conta de preço."
 model: inherit
 color: orange
 skills:
   - montar-oferta
   - meta-em-vendas
+  - pacotes-de-servico
   - memoria
 ---
 

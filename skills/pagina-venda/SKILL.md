@@ -1,6 +1,6 @@
 ---
 name: pagina-venda
-description: "Cria página de venda, captura ou serviço: estrutura, texto e HTML pronto, com um botão só. Use quando a pessoa disser 'faz uma landing page', 'preciso de uma página', 'página para o anúncio', 'revisa meu site'."
+description: "Cria página de venda, captura ou serviço: estrutura, texto e HTML pronto, com um botão só. Use quando a pessoa disser 'faz uma landing page', 'preciso de uma página', 'página para o anúncio', 'revisa minha página'. Site com várias páginas é a skill criar-site."
 ---
 
 # Página de venda

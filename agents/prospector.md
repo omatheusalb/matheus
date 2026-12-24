@@ -5,7 +5,7 @@ model: inherit
 color: yellow
 skills:
   - prospeccao-cadencia
-  - follow-up-gnd
+  - follow-up
   - memoria
 ---
 

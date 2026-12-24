@@ -5,7 +5,7 @@ model: inherit
 color: green
 skills:
   - resposta-comercial
-  - objecao-gnd
+  - objecao
   - memoria
 ---
 

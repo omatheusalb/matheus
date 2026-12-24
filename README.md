@@ -1,6 +1,6 @@
-# Time de Agentes: marketing e vendas no Claude
+# Time de Agentes: vídeo, site, app, marketing e vendas no Claude
 
-Um Diretor e 15 especialistas que trabalham em português. Você diz o que precisa, eles preparam, você aprova. Nada é publicado, enviado ou pago sem o seu ok.
+Um Diretor e 20 especialistas que trabalham em português. Você diz o que precisa, eles preparam, você aprova. Nada é publicado, enviado ou pago sem o seu ok.
 
 ## Comece em três passos
 
@@ -25,6 +25,9 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | "O cliente perguntou quanto custa" | A mensagem pronta para colar |
 | "Tenho reunião com X amanhã" | Uma página: objetivo, perguntas, objeção e fechamento |
 | "Treino de objeção" | O Claude vira o cliente e dá nota |
+| "Quero um vídeo para a empresa" | Briefing, roteiro, folha de produção e o que gravar |
+| "Clona a minha voz" | Autorização, roteiro da gravação e ficha de teste |
+| "Vendo site e vídeo juntos ou separados?" | As duas versões, com a conta aberta |
 | "Time hoje" | Três prioridades e o que espera você |
 
 ## O time
@@ -33,13 +36,18 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 |---|---|
 | **diretor** | Pergunta, divide, confere e entrega o pacote |
 | **espiao** | Concorrentes, anúncios, tendências |
-| **estrategista** | Meta, oferta, promessa |
+| **estrategista** | Meta, oferta, preço, pacote junto ou separado |
 | **copywriter** | Anúncio, e-mail, legenda, roteiro com três começos |
-| **motion** | Vídeo animado, sem ninguém aparecer |
+| **produtor-video** | Vídeo pessoal ou de empresa, do briefing ao final |
+| **clone-ia** | Clone com rosto e voz, só com autorização |
+| **motion** | Motion design: conceito, tipografia animada, vinheta, transição e som |
 | **editor** | Corte de pausas, legenda, plano de edição |
 | **social-media** | Calendário, canais, leitura dos números |
+| **diretor-arte** | Direção de post e padrão do feed |
 | **carrossel** | Sete lâminas, com imagem pronta |
 | **pagina** | Página de venda com um botão só |
+| **sites** | Site completo, do mapa à entrega |
+| **apps** | Aplicativo: protótipo, primeira versão, loja |
 | **trafego** | Campanha pronta para aprovar, desligada |
 | **comercial** | Resposta para cliente e quebra de objeção |
 | **ti** | Domínio, pixel, checkout, automação |
@@ -48,7 +56,7 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | **especialista-marca** | Registro e renovação no INPI |
 | **revisor** | Última porta: número sem fonte e promessa não passam |
 
-São 25 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
+São 31 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
 
 ## As travas
 
@@ -64,7 +72,7 @@ Três fichas guiam tudo: **negócio**, **jeito de falar** e **o que não pode di
 
 | Script | Resultado | Precisa de |
 |---|---|---|
-| `video-motion/scripts/render_motion.js` | Vídeo 1080x1920 e legenda | Node, Playwright, ffmpeg |
+| `video-motion/scripts/render_motion.js` | Animação em mp4, com desfoque de movimento e efeitos sonoros | Node, Playwright, ffmpeg |
 | `carrossel-sete/scripts/render_carrossel.js` | PNGs 1080x1350 | Node, Playwright |
 | `edicao-video/scripts/editar.py` | Corte de pausas e legenda no vídeo | Python, ffmpeg |
 | `revisao-final/scripts/checar_peca.py` | Lista de trechos suspeitos | Python |
@@ -73,7 +81,8 @@ Sem esses programas, o time entrega roteiro e plano de edição para CapCut ou C
 
 ## Limites honestos
 
-- O vídeo sai sem voz: grave a narração ou use uma ferramenta de voz.
+- O time prepara o clone de IA, mas não cria: isso acontece na ferramenta, na conta de quem é dono do rosto e da voz.
+- O vídeo de motion sai sem voz: grave a narração ou use uma ferramenta de voz.
 - Instagram e bibliotecas de anúncio costumam bloquear leitura automática. Mande print ou gravação de tela.
 - Chamar vários agentes gasta bem mais do seu limite de uso. Para tarefa simples, o Diretor usa uma skill só.
 - Nenhum resultado de venda é prometido.

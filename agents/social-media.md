@@ -6,7 +6,7 @@ color: green
 skills:
   - calendario-social
   - carrossel-sete
-  - roteiro-gnd
+  - roteiro-video
   - memoria
 ---
 

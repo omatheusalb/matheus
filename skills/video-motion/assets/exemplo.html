@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Exemplo de motion</title>
+<!-- Conceito: uma pergunta quente esfria enquanto o tempo passa. A bolha é o fio que atravessa o vídeo. Situação fictícia. -->
+<style>
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root{--papel:#f2ede1;--tinta:#17130f;--quente:#ff4a1c;--frio:#8d9094;--esfria:0;--noite:0;--larg:62}
+*{box-sizing:border-box;margin:0}
+body *{word-spacing:.1em}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Archivo,sans-serif;color:var(--tinta);background:var(--papel)}
+.cheio{position:absolute;inset:0}
+#fundo{background:color-mix(in oklab,var(--papel),var(--tinta) calc(var(--noite)*100%))}
+#mostrador{position:absolute;left:-110px;top:470px;width:1300px;height:1300px;color:var(--papel)}
+#bolha{position:absolute;left:80px;top:640px;width:920px;padding:70px 76px 78px;border-radius:92px 92px 92px 18px;font-size:142px;line-height:.98;font-weight:800;font-stretch:88%;letter-spacing:-.03em;color:var(--papel);
+ background:color-mix(in oklab,var(--quente),var(--frio) calc(var(--esfria)*100%));transform-origin:12% 100%}
+#num{position:absolute;left:0;width:1080px;top:760px;text-align:center;font-size:640px;line-height:.8;font-weight:900;font-stretch:calc(var(--larg)*1%);letter-spacing:-.05em;color:var(--papel);font-variant-numeric:tabular-nums}
+#sem{position:absolute;left:0;width:1080px;top:1330px;text-align:center;font-size:76px;font-weight:600;color:var(--papel)}
+.grande{position:absolute;left:78px;font-weight:900;letter-spacing:-.045em;line-height:.86;white-space:nowrap}
+#sumiu{left:100px;top:705px;color:var(--papel);font-size:258px;font-stretch:72%}
+#ponto{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:50%;background:var(--quente)}
+#c3{background:var(--quente)}
+#c3 .grande{color:var(--tinta);left:70px}
+#c4 i{position:absolute;top:0;height:1920px;width:217px;background:var(--papel);transform-origin:50% 0}
+#resp{position:absolute;right:80px;top:560px;width:760px;padding:52px 60px 58px;border-radius:78px 78px 18px 78px;background:var(--quente);color:var(--papel);font-size:104px;line-height:1;font-weight:800;font-stretch:88%;letter-spacing:-.03em;transform-origin:92% 100%}
+#hora{position:absolute;right:92px;top:896px;font-size:46px;font-weight:600}
+#fim{position:absolute;left:78px;top:975px;font-size:178px;line-height:.92;font-weight:900;font-stretch:80%;letter-spacing:-.045em}
+#fim b{color:var(--quente);font-weight:900}
+</style><body>
+<div id="fundo" class="cheio"></div>
+<div id="mundo" class="cheio">
+  <svg id="mostrador" viewBox="0 0 1300 1300" fill="none" stroke="currentColor"><g id="riscos" stroke-width="7" stroke-linecap="round"></g><g id="ponteiro" style="transform-origin:650px 650px"><path d="M650 650V110" stroke="#ff4a1c" stroke-width="13" stroke-linecap="round"/></g></svg>
+  <div id="num">0</div><p id="sem" data-ler>minutos sem resposta</p>
+  <div id="bolha" data-ler>Ainda tem vaga amanhã?</div>
+  <h1 id="sumiu" class="grande" data-ler>Ele não<br>esperou</h1>
+</div>
+<div id="ponto"></div>
+<div id="c3" class="cheio"><p class="grande g" style="top:560px;font-size:372px;font-stretch:88%">Outro</p><p class="grande g" style="top:880px;font-size:229px;font-stretch:74%">respondeu</p><p class="grande g" style="top:1084px;font-size:247px;font-stretch:74%">primeiro.</p></div>
+<div id="c4" class="cheio"><div id="faixas"></div><div id="resp" data-ler>Tem sim!<br>10h ou 15h?</div><p id="hora">1 min depois</p><h2 id="fim" data-ler>Responda enquanto <b>está quente.</b></h2><svg id="risco" viewBox="0 0 900 60" style="position:absolute;left:78px;top:1474px;width:880px" fill="none" stroke="#ff4a1c" stroke-width="16" stroke-linecap="round"><path d="M10 34C220 8 610 6 880 26"/></svg></div>
+<script src="../scripts/motor.js"></script>
+<script>
+const {anima,camera,quebra,som,deriva,vida,fala}=Motion, $=s=>document.querySelector(s);
+Motion.video({dur:13.6,fps:30,w:1080,h:1920});
+$('#riscos').innerHTML=Array.from({length:60},(_,i)=>`<path d="M650 ${i%5?70:50}V${i%5?98:122}" transform="rotate(${i*6} 650 650)"/>`).join('');
+$('#faixas').innerHTML=[0,1,2,3,4].map(i=>`<i style="left:${i*216}px"></i>`).join('');
+
+// 1. A pergunta chega quente. O quadro zero já tem a bolha crescendo.
+camera(0,{x:540,y:960,z:[.96,1.06]},2.1,'suave');
+anima('#bolha',{s:[.55,1],r:[-7,0]},-.06,.75,'mola'); anima(quebra('#bolha'),{y:['115',0].map(Number)},.05,.55,'saida',.06);
+deriva('#bolha',{y:7,r:.5},4.2); som('estalo',0); fala(0,2,'Ainda tem vaga amanhã?');
+
+// 2. O tempo passa: a bolha encolhe e perde a cor, o relógio toma a tela.
+anima('#bolha',{x:0,y:-500,s:.5,r:-2},2,.8,'ambos'); anima('#bolha',{'--esfria':1},2.7,2.2,'linear');
+anima('#fundo',{'--noite':1},2,.9,'ambos'); som('sopro',1.95);
+anima('#num',{y:[900,0]},2.1,.8,'saida'); anima('#num',{num:[0,47]},2.5,2.3,'ambos'); anima('#num',{'--larg':[62,86]},2.5,2.3,'ambos');
+anima('#mostrador',{op:[0,.32],s:[.7,1],r:[-40,0]},2.1,1.2,'saida'); anima('#ponteiro',{r:[0,282]},2.5,2.3,'ambos');
+anima(quebra('#sem'),{y:[110,0]},2.75,.6,'saida',.05);
+camera(2,{z:1},.6); camera(2.6,{z:1.06},2.9,'suave'); for(let i=0;i<9;i++)som('toque',2.9+i*.17,.4+.6*Math.sin(i/8*3.14)); som('baque',4.72);
+anima('#num',{sy:[1,1]},0,.1); anima('#num',{sy:1.07},4.62,.09,'suave'); anima('#num',{sy:1},4.71,.5,'mola'); fala(2.2,5.4,'47 minutos sem resposta.');
+
+// 3. A bolha cai, o texto entra no lugar do número.
+anima('#bolha',{y:1700,r:34},5.35,.62,'entrada'); anima(['#num','#sem','#mostrador'].map($),{y:-2000},5.5,.6,'entrada',.04); som('sopro',5.6);
+vida('#bolha',0,6.1); vida('#sumiu',5.9,8.4);
+anima(quebra('#sumiu','letra'),{y:[330,0],r:[9,0]},6.0,.62,'saida',.028); som('baque',6.12,.8);
+// O ponto final cai, quica e vira a próxima cena.
+vida('#ponto',6.5,8.6); anima('#ponto',{x:[900,900],y:[-80,1086]},6.5,.36,'entrada'); som('estalo',6.86);
+anima('#ponto',{sy:[1,.6],sx:[1,1.35]},6.86,.05,'suave'); anima('#ponto',{sy:1,sx:1},6.91,.4,'mola');
+camera(6.0,{x:540,y:960,z:1},.01); camera(6.1,{z:1.05},1.6,'suave'); fala(6,7.7,'Ele não esperou.');
+vida('#c3',7.62,10.1); anima('#c3',{circulo:[[28,929,1115],[1700,929,1115]]},7.62,.62,'ambos'); som('sobe',6.95,.7); som('baque',7.86);
+
+// 4. Três pancadas, uma por palavra, com pesos diferentes.
+document.querySelectorAll('.g').forEach((e,i)=>{const t=7.86+i*.24;anima(quebra(e),{y:[380,0]},t,.55,'saida');anima(e,{inclina:[-9,0]},t,.7,'mola');som('estalo',t+.05,.7)});
+anima('#c3',{s:[1,1.045]},7.9,2.1,'linear'); fala(7.8,9.8,'Outro respondeu primeiro.');
+
+// 5. Volta ao papel. A resposta chega quente e rápida.
+vida('#c4',9.6); anima('#faixas i',{sy:[0,1]},9.6,.5,'ambos',.06); som('sopro',9.65);
+anima('#resp',{s:[0,1],r:[9,0]},10.15,.7,'mola'); anima(quebra('#resp'),{y:[110,0]},10.2,.5,'saida',.04); som('estalo',10.18);
+anima('#hora',{op:[0,.62],x:[40,0]},10.65,.5); deriva('#resp',{y:6,r:.4},4);
+anima(quebra('#fim'),{y:[210,0]},11.0,.65,'saida',.09); som('baque',11.1,.7); deriva('#fim',{y:3},5); anima('#risco path',{traco:[0,1]},11.95,.55,'ambos'); som('sopro',11.9,.5); anima('#resp',{s:1.06},12.6,.12,'suave'); anima('#resp',{s:1},12.72,.6,'mola'); fala(10.2,13.4,'Responda enquanto está quente.');
+</script></body></html>

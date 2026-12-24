@@ -23,7 +23,26 @@ A ideia de um time com Diretor e especialistas também é vendida por outros cri
 | WhatsApp: autorização prévia | [Meta para desenvolvedores](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in) |
 | WhatsApp: saída, modelos e atendimento humano | [Política do WhatsApp Business](https://whatsappbusiness.com/policy/) |
 | Conteúdo realista de IA sem rótulo no Instagram | [TechCrunch](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) |
+| Rótulo de IA em vídeo e áudio realistas | [Instagram](https://help.instagram.com/761121959519495) |
+| Uso comercial de imagem sem autorização: Súmula 403 | [STJ](https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=403.num.) |
+| Clone de rosto: consentimento | [HeyGen](https://developers.heygen.com/docs/avatar-consent) |
+| Clone de voz: só a própria voz | [ElevenLabs](https://elevenlabs.io/docs/help-center/product/voices/voice-cloning/can-i-create-a-professional-voice-clone-of-someone-elses-voice) |
+| Clone de voz: minutos de áudio | [ElevenLabs](https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning) |
+| Autorização para imagem em IA: projeto aprovado em comissão. Confira se virou lei | [Câmara](https://www.camara.leg.br/noticias/1234723-comissao-aprova-regras-para-uso-de-imagens-e-obras-autorais-por-inteligencia-artificial) |
+| App na Google Play: 12 pessoas por 14 dias | [Google](https://support.google.com/googleplay/android-developer/answer/14151465) |
+| App na App Store: itens 4.2 e 4.2.6 | [Apple](https://developer.apple.com/app-store/review/guidelines/) |
 | Publicidade com influenciadores e IA: Conar | [Propmark](https://propmark.com.br/digital/conar-atualiza-guia-de-publicidade-com-influenciadores-e-inclui-regras-sobre-ia/) |
+
+## Motion design
+
+| Tema | Fonte |
+|---|---|
+| Curva imita objeto real; linear parece travado; os 12 princípios da Disney | [Toptal](https://www.toptal.com/designers/ui/motion-design-principles) |
+| Aceleração e freio desiguais parecem mais naturais | [Material Design](https://m1.material.io/motion/duration-easing.html) |
+| Duração, curva e partes em sequência | [Fluent 2](https://fluent2.microsoft.design/motion) |
+| Fonte Archivo, licença aberta OFL | [Projeto Archivo](https://github.com/Omnibus-Type/Archivo) |
+
+Tempos, passos e notas de corte na skill são pontos de partida de trabalho.
 
 ## Técnicas de venda
 

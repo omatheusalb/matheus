@@ -1,5 +1,5 @@
 ---
-name: roteiro-gnd
+name: roteiro-video
 description: "Cria, revisa ou adapta roteiro de vídeo curto da marca, para anúncio pago ou para o perfil, com três ganchos, tabela de cenas, legenda e plano de gravação. Use para Reels, TikTok, Shorts e vídeo de anúncio da empresa. Para perfil pessoal, use a skill de perfil pessoal, se houver."
 ---
 

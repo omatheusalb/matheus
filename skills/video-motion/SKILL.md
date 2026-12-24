@@ -1,58 +1,74 @@
 ---
 name: video-motion
-description: "Faz vídeo vertical só com animação, texto e narração, sem ninguém aparecer: roteiro em cenas, tempos, narração, legenda e o mp4 gerado quando houver terminal. Use quando a pessoa disser 'não quero aparecer', 'vídeo animado', 'motion', 'vídeo com texto', 'faz o vídeo inteiro'."
+description: "Motion design para vídeo: conceito, storyboard, tipografia em movimento, transição, ritmo, som e o mp4 gerado quando houver terminal. Use quando a pessoa disser 'motion', 'motion design', 'animação', 'vídeo animado', 'não quero aparecer', 'vídeo com texto', 'anima esse logo', 'abertura', 'vinheta'."
 ---
 
-# Vídeo em motion
+# Motion design
 
 **Antes de tudo:** chame a skill `memoria` e use as fichas do negócio. Se ela já foi aberta nesta conversa, siga.
 
-## 1. Roteiro em cenas
+Texto que aparece e some é slide. Motion é quando o movimento conta a história. Leia `references/motion-design.md` antes de desenhar.
 
-De 5 a 9 cenas, 15 a 40 segundos. Cada cena: uma frase na tela (até 9 palavras), um movimento com motivo e a narração correspondente.
+## 1. Conceito em três linhas
 
-Tempo mínimo de leitura: 1 segundo mais 0,3 por palavra na tela. A narração manda no tempo quando for maior: 2,5 palavras por segundo.
+- **Ideia:** o que muda do começo ao fim, em uma frase.
+- **Metáfora visual:** uma coisa que se vê e faz a ideia acontecer. Pergunta que esfria, pilha que cai, porta que fecha.
+- **Fio:** um objeto que atravessa o vídeo e se transforma. Ele segura as cenas juntas.
 
-Ordem que funciona: cena que incomoda, consequência, virada, como funciona (até três itens), pedido.
+Mostre dois conceitos diferentes, recomende um. Não anime nada antes do ok.
 
-## 2. Gere o vídeo
+## 2. Storyboard
 
-Precisa de terminal com Node, Playwright e ffmpeg. Copie `assets/exemplo-cenas.json`, troque o conteúdo e rode a partir da pasta desta skill:
+De 4 a 7 momentos, 10 a 40 segundos.
 
-```bash
-node scripts/render_motion.js cenas.json saida.mp4
-```
+| Tempo | Quadro parado | O que se move e por quê | Como vira o próximo | Tela | Som |
+|---|---|---|---|---|---|
 
-Sai o mp4 1080x1920 e a legenda `saida.srt`, feita a partir da narração.
+- O quadro zero já tem algo em movimento e o assunto visível.
+- Cada quadro parado precisa ser um bom cartaz. Se não for, movimento não salva.
+- Frase na tela de até 6 palavras. Leitura: 0,4 s mais 0,25 s por palavra, com o texto já parado.
+- Com narração, a voz manda no tempo: cerca de 2,5 palavras por segundo.
 
-| Tipo de cena | Campos | Serve para |
-|---|---|---|
-| `frase` | `titulo`, `destaque` | Gancho, virada, afirmação |
-| `chat` | `titulo`, `itens` (`{de, texto}`) | Conversa de WhatsApp fictícia |
-| `lista` | `titulo`, `itens` | Até três passos ou itens |
-| `contraste` | `antes`, `depois` | Antes e depois, errado e certo |
-| `final` | `titulo`, `botao`, `rodape` | Pedido |
+## 3. Direção
 
-Cores e fonte em `marca`. Áudio pronto em `narracao` e `trilha` (caminho do arquivo); a trilha entra baixa por baixo da voz.
+Duas fontes no máximo, três cores, uma delas só para o que importa. Decida o caráter do movimento em uma palavra (seco, elástico, pesado, leve) e use as mesmas curvas no vídeo todo. Padrão da marca vem da memória ou do `diretor-arte`.
 
-## 3. Narração
+## 4. Produza
 
-O script não cria voz. Três caminhos: a pessoa grava no celular lendo o texto; ferramenta de voz que ela já use; ou vídeo só com texto e trilha. Clonar voz de alguém, só com autorização dessa pessoa.
-
-## 4. Assista antes de entregar
+Com terminal, Node, Playwright e ffmpeg: copie a pasta desta skill para o projeto, veja `assets/exemplo.html` para entender o motor e **componha um HTML novo**. O exemplo é aula, não modelo para trocar o texto. Comandos em `references/motor.md`.
 
 ```bash
-ffmpeg -v error -i saida.mp4 -vf "fps=1,scale=270:-1,tile=6x5" -frames:v 1 quadros.png
+node scripts/render_motion.js video.html folha.png --folha      # 24 quadros em uma imagem
+node scripts/render_motion.js video.html teste.mp4 --rascunho   # rápido, sem desfoque
+node scripts/render_motion.js video.html final.mp4              # com desfoque e som
 ```
 
-Abra a imagem. Confira: texto cortado, acento, contraste, área livre no topo e na base, tempo de leitura.
+Acrescente `--voz arquivo` e `--trilha arquivo` quando houver. `--fino` deixa o desfoque mais liso e dobra o tempo.
 
-## Sem terminal
+Sem terminal: entregue storyboard, tempos, curvas e textos para montar no CapCut, After Effects ou Canva.
 
-Entregue a tabela de cenas (tempo, texto, movimento, narração, som) pronta para CapCut ou Canva.
+## 5. Critique antes de mostrar
+
+Abra a folha de quadros. Depois tire quadros seguidos de cada virada:
+
+```bash
+ffmpeg -v error -ss 5 -i teste.mp4 -vf "fps=15,scale=240:-1,tile=8x3" -frames:v 1 virada.png
+```
+
+Dê nota de 0 a 5 e refaça o que ficar abaixo de 4:
+
+- **Ideia:** no mudo, dá para contar a história?
+- **Hierarquia:** o olho sabe para onde ir em cada momento?
+- **Continuidade:** cada cena nasce da anterior, ou é troca de slide?
+- **Ritmo:** tem pausa e pancada, ou tudo anda igual?
+- **Acabamento:** acento, corte, sobreposição, margem e contraste.
+
+Resolva os avisos do gerador: texto sem tempo de leitura, fora da área segura ou tela parada. Você não ouve o som: diga à pessoa para conferir com fone.
+
+## Voz
+
+O motor não cria voz. A pessoa grava, usa a ferramenta dela ou o vídeo vai só com texto e som. Voz clonada: skill `clone-ia`, com autorização.
 
 ## Entregue
 
-Vídeo ou tabela, texto da narração, legenda do post, três ganchos alternativos para a primeira cena e o que falta (voz, trilha, logo).
-
-Conversa inventada na tela é encenação: use nome fictício e nunca apresente como cliente real.
+Conceito, storyboard e legenda do post. O vídeo e o `.srt`, quando a pessoa pediu o arquivo. Conversa ou cena inventada é encenação: nome fictício e nunca como caso real.

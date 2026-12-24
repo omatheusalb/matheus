@@ -1,5 +1,5 @@
 ---
-name: proposta-gnd
+name: proposta
 description: "Monta ou revisa proposta comercial: diagnóstico nas palavras do cliente, recomendação, escopo, fora do escopo, prazos, investimento aprovado e próximo passo. Use quando a pessoa disser 'faz a proposta', 'monta um orçamento', 'revisa essa proposta'."
 ---
 

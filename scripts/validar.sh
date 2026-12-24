@@ -44,7 +44,7 @@ passo "sem telefone, e-mail, CPF ou CNPJ" privacidade
 
 if [ "${1:-}" = "--midia" ]; then
   t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
-  node skills/video-motion/scripts/render_motion.js skills/video-motion/assets/exemplo-cenas.json "$t/m.mp4" >"$t/m.log" 2>&1 & a=$!
+  node skills/video-motion/scripts/render_motion.js skills/video-motion/assets/exemplo.html "$t/m.mp4" --rascunho >"$t/m.log" 2>&1 & a=$!
   node skills/carrossel-sete/scripts/render_carrossel.js skills/carrossel-sete/assets/exemplo-carrossel.json "$t/c" >"$t/c.log" 2>&1 & b=$!
   { ffmpeg -y -v error -f lavfi -i testsrc=s=270x480:r=15:d=6 -f lavfi -i "sine=440:d=6,volume='if(between(t,2,4),0,1)':eval=frame" -shortest "$t/f.mp4" &&
     python3 skills/edicao-video/scripts/editar.py silencios "$t/f.mp4" "$t/l.mp4" &&

@@ -15,11 +15,11 @@ Rota padrão. Corte o que o objetivo não precisa.
 | 2. Pesquisa | espiao | `espiao-concorrentes` | Uma brecha com fonte |
 | 3. Oferta | estrategista | `montar-oferta` | Ficha da oferta |
 | **Parada 1** | pessoa | | **Aprova oferta e preço** |
-| 4. Copy | copywriter | `copy-tres-comecos`, `roteiro-gnd` | Três começos e roteiro |
+| 4. Copy | copywriter | `copy-tres-comecos`, `roteiro-video` | Três começos e roteiro |
 | 5. Criativos | motion ou editor, carrossel | `video-motion`, `edicao-video`, `carrossel-sete` | Vídeo e carrossel |
 | 6. Página | pagina | `pagina-venda` | HTML testado |
 | 7. Tráfego | trafego | `trafego-pago` | Campanha pronta, desligada |
-| 8. Atendimento | comercial | `resposta-comercial`, `objecao-gnd` | Respostas para as cinco perguntas prováveis |
+| 8. Atendimento | comercial | `resposta-comercial`, `objecao` | Respostas para as cinco perguntas prováveis |
 | 9. Perfil | social-media | `calendario-social` | Sete dias de post |
 | 10. Revisão | revisor | `revisao-final` | Veredito por peça |
 | **Parada 2** | pessoa | | **Aprova, publica, ativa** |

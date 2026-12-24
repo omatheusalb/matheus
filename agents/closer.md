@@ -4,10 +4,10 @@ description: "Closer. Use para preparar reunião e negociação, montar proposta
 model: inherit
 color: purple
 skills:
-  - preparar-reuniao-gnd
-  - proposta-gnd
-  - objecao-gnd
-  - follow-up-gnd
+  - preparar-reuniao
+  - proposta
+  - objecao
+  - follow-up
   - memoria
 ---
 

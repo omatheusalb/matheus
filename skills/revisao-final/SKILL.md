@@ -42,6 +42,7 @@ Ele aponta trechos suspeitos: valor, percentual, promessa, urgência, dado pesso
 ## 4. Regra do canal
 
 - **Imagem, voz ou cena realista feita por IA:** use o rótulo da plataforma.
+- **Rosto ou voz clonados:** autorização escrita da pessoa e texto aprovado por ela. Sem os dois, DEVOLVIDA.
 - **Parceria ou publicidade:** identificada como publicidade.
 - **WhatsApp e e-mail frio:** diz quem é, por que está falando e como sair.
 - **Vídeo:** funciona no mudo e respeita a área segura.
