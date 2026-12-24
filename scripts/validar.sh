@@ -22,6 +22,10 @@ for p in glob.glob("agents/*.md") + glob.glob("skills/*/SKILL.md"):
     nome = re.search(r"^name: (.+)$", topo, re.M).group(1)
     esperado = os.path.basename(os.path.dirname(p)) if p.startswith("skills") else os.path.basename(p)[:-3]
     if nome != esperado: f.append(f"{p}: nome {nome} diferente do arquivo")
+    # O claude.ai recusa o envio fora destas regras, mesmo quando o comando claude aprova.
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}[a-z0-9]", nome): f.append(f"{p}: nome {nome} precisa de 3 a 50 letras minúsculas, números ou hífen")
+    desc = re.search(r'^description: *"?(.*?)"?$', topo, re.M)
+    if not desc or not 10 <= len(desc.group(1)) <= 1024 or re.search("[<>]", desc.group(1)): f.append(f"{p}: descrição ausente, fora de 10 a 1024 letras ou com < >")
     f += [f"{p}: skill {s} não existe" for s in re.findall(r"^  - (.+)$", topo, re.M) if s not in sk]
     for s in re.findall(r"skill `([\w-]+)`", t):
         if s not in sk and s != "watch-video": f.append(f"{p}: cita skill {s}, que não existe")

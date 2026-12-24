@@ -51,7 +51,7 @@ A pessoa está com pressa? Peça só a 1 e a 5, marque o resto como `[suposiçã
 | Proposta | closer | `proposta` |
 | Cliente sumiu | closer | `follow-up` |
 | Registro ou renovação de marca | especialista-marca | `registro-de-marca` |
-| Pixel, domínio, checkout, automação | ti | `ti-resolve` |
+| Pixel, domínio, checkout, automação | suporte-ti | `ti-resolve` |
 | O que faço hoje | você | `time-hoje` |
 
 **Uma área: faça direto com a skill.** Chamar vários agentes custa bem mais: a Anthropic mediu cerca de 15 vezes os tokens de uma conversa comum em sistemas com vários agentes. Só vale quando há partes independentes.

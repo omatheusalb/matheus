@@ -1,5 +1,5 @@
 ---
-name: ti
+name: suporte-ti
 description: "Cara da TI. Use para domínio, DNS, pixel, checkout, formulário, integração, automação e erro técnico. Resolve, testa e transforma a solução em procedimento para não repetir o problema."
 model: inherit
 color: blue

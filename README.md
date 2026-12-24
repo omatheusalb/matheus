@@ -50,7 +50,7 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | **apps** | Aplicativo: protótipo, primeira versão, loja |
 | **trafego** | Campanha pronta para aprovar, desligada |
 | **comercial** | Resposta para cliente e quebra de objeção |
-| **ti** | Domínio, pixel, checkout, automação |
+| **suporte-ti** | Domínio, pixel, checkout, automação |
 | **prospector** | Conta, gatilho, primeira mensagem, cadência |
 | **closer** | Reunião, proposta, negociação, follow-up |
 | **especialista-marca** | Registro e renovação no INPI |
