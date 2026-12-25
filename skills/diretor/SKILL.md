@@ -37,6 +37,7 @@ A pessoa está com pressa? Peça só a 1 e a 5, marque o resto como `[suposiçã
 | Motion design, animação, vinheta, vídeo sem aparecer | motion | `video-motion` |
 | Construtora, imobiliária, corretor, imóvel ou stand | imobiliario | `mercado-imobiliario` |
 | Quebrar a cabeça, achar dor escondida, preparar ou ler conversa, testar ideia | imobiliario ou estrategista | `cacador-de-dores` |
+| Montar projeto, analisar ideia, embalar produto novo, dizer se vale a pena | estrategista | `montar-projeto` |
 | Vídeo já gravado | editor | `edicao-video` |
 | Clone de IA, avatar, voz clonada | clone-ia | `clone-ia` |
 | Carrossel | carrossel | `carrossel-sete` |

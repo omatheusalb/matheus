@@ -56,7 +56,7 @@ Nada foi copiado inteiro nem instalado. As ideias foram adaptadas e reescritas e
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) `52e78c7` | MIT | Decupagem de referência, ganchos, força da evidência |
 | [blader/humanizer](https://github.com/blader/humanizer) `772ddef` | MIT | Sinais de texto de IA |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `bada7b7` | MIT | Texto com detalhe próprio |
-| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) `9af7bfd` | MIT | Entrevista sobre fato passado, da dor ao teste |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) `9af7bfd` | MIT | Entrevista sobre fato passado, da dor ao teste, primeiro público, tela do negócio, tamanho do mercado e ataque às premissas |
 | [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | MIT | Descrição de imóvel sem dizer quem deve morar |
 
 Ficaram de fora, por licença ausente ou que proíbe uso comercial: remotion-dev/skills, vercel-labs/agent-skills e deanpeters/Product-Manager-Skills.

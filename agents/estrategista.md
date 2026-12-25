@@ -8,6 +8,7 @@ skills:
   - meta-em-vendas
   - pacotes-de-servico
   - cacador-de-dores
+  - montar-projeto
   - memoria
 ---
 

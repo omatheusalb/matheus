@@ -29,6 +29,7 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | "Clona a minha voz" | Autorização, roteiro da gravação e ficha de teste |
 | "Vendo site e vídeo juntos ou separados?" | As duas versões, com a conta aberta |
 | "Quebra a cabeça comigo nessa conversa" | A dor que ninguém falou, três saídas e o teste da semana |
+| "Monta um projeto com essa ideia" | Opinião franca, primeiro público, peças, conta, riscos e 30 dias |
 | "Time hoje" | Três prioridades e o que espera você |
 
 ## O time
@@ -58,7 +59,7 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | **imobiliario** | Construtora, imobiliária e corretor: dor, pauta, vídeo, stand e regra de anúncio |
 | **revisor** | Última porta: número sem fonte e promessa não passam |
 
-São 33 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
+São 34 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
 
 ## As travas
 

@@ -6,6 +6,7 @@ color: yellow
 skills:
   - mercado-imobiliario
   - cacador-de-dores
+  - montar-projeto
   - roteiro-video
   - memoria
 ---
