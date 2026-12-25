@@ -6,6 +6,7 @@ color: red
 skills:
   - espiao-concorrentes
   - radar-tendencias
+  - cacador-de-dores
   - memoria
 ---
 

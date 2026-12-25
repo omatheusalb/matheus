@@ -25,6 +25,9 @@ REGRAS = [
     ("CONFERE", "atendimento 24h ou IA pronta", r"\b24\s?(?:h|horas|/\s?7)\b|\bIA pronta\b", I),
     ("CONFERE", "prova de cliente: está autorizada?", r"\b(?:nossos? clientes?|depoimento|case)\b|\bclientes? como\b", I),
     ("CONFERE", "telefone ou e-mail: pode aparecer?", r"\(?\b\d{2}\)?\s?9?\d{4}[-\s]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+", 0),
+    ("BLOQUEIA", "promessa de ganho com imóvel", r"\b(?:valoriza[cç][aã]o (?:certa|garantida|assegurada)|retorno certo|lucro certo|n[aã]o tem como perder)\b", I),
+    ("CONFERE", "cara de IA: frase pronta", r"\b(?:no mundo (?:de hoje|atual)|cada vez mais|(?:transforme|eleve|potencialize|revolucione) (?:sua?s?|seus?|o|a)\b|descubra o poder|leve .{2,30} para o pr[oó]ximo n[ií]vel|e a melhor parte\?|n[aã]o [eé] s[oó] .{2,50}[,:.] [eé]\b)", I),
+    ("CONFERE", "elogio vazio: qual detalhe prova?", r"\b(?:localiza[cç][aã]o privilegiada|alto padr[aã]o|acabamento impec[aá]vel|oportunidade [uú]nica|im[oó]vel dos (?:seus )?sonhos|solu[cç][oõ]es? inovador\w+)\b", I),
     ("CONFERE", "follow-up sem motivo novo", r"\b(?:alguma novidade|passando (?:s[oó] )?(?:para|pra) saber|teve tempo de ver)\b", I),
 ]
 
@@ -35,6 +38,9 @@ def checar(texto):
         for nivel, motivo, padrao, flags in REGRAS:
             for m in re.finditer(padrao, linha, flags):
                 achados.append({"nivel": nivel, "linha": numero, "trecho": m.group(0).strip(), "motivo": motivo})
+    venda = re.search(r"\b(?:apartamento|casa|im[oó]vel|sala comercial|terreno|cobertura)s?\b.{0,60}\b(?:[aà] venda|para alugar)\b|\b(?:vendo|alugo)\b.{0,30}\b(?:apartamento|casa|im[oó]vel|terreno)\b", texto, I | re.S)
+    if venda and not re.search(r"\bCRECI\b", texto, I):
+        achados.append({"nivel": "CONFERE", "linha": texto[:venda.start()].count("\n") + 1, "trecho": " ".join(venda.group(0).split()), "motivo": "anúncio de imóvel sem CRECI à vista"})
     achados.sort(key=lambda a: (a["nivel"] != "BLOQUEIA", a["linha"]))
     return achados
 

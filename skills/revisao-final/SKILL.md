@@ -39,6 +39,8 @@ Ele aponta trechos suspeitos: valor, percentual, promessa, urgência, dado pesso
 - Serviria para qualquer concorrente? Falta detalhe.
 - Português: nome, número e acento conferidos.
 
+**Cara de IA:** aplique `references/sem-cara-de-ia.md`. Menos de 7 em 10, a peça volta com o trecho exato.
+
 ## 4. Regra do canal
 
 - **Imagem, voz ou cena realista feita por IA:** use o rótulo da plataforma.
@@ -46,6 +48,7 @@ Ele aponta trechos suspeitos: valor, percentual, promessa, urgência, dado pesso
 - **Parceria ou publicidade:** identificada como publicidade.
 - **WhatsApp e e-mail frio:** diz quem é, por que está falando e como sair.
 - **Vídeo:** funciona no mudo e respeita a área segura.
+- **Imóvel:** CRECI de quem anuncia, autorização escrita e, na planta, registro da incorporação. Detalhes na skill `mercado-imobiliario`.
 - **Música:** licença vale para uso comercial.
 
 ## 5. Veredito

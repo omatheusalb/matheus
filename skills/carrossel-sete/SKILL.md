@@ -24,6 +24,8 @@ Até 30 palavras por lâmina. Tem mais assunto? Vire dois carrosséis. Tem menos
 3. O texto final de cada lâmina.
 4. Legenda: primeira linha forte, contexto, pergunta no fim.
 
+Não numere lâmina que não tem ordem, nem pinte uma palavra só para enfeitar.
+
 Teste: leia só os títulos em sequência. A história fecha? Se não, refaça os títulos.
 
 ## Gere as imagens

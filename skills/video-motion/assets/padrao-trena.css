@@ -1,0 +1,18 @@
+/* Padrão Trena. Para cliente, troque só este bloco. O movimento continua o mesmo. */
+:root{--base:#dcdeda;--tinta:#17191b;--fita:#ffc21a;--marca:#d5281b;--claro:#f6f6f3;--linha:#b4b8b2;
+ --titulo:900;--larg-titulo:92%;--margem:76px}
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}
+body{overflow:hidden;font-family:Archivo,sans-serif;color:var(--tinta);background:var(--base)}
+body *{word-spacing:.08em}
+.cheio{position:absolute;inset:0}
+.titulo{position:absolute;font-weight:var(--titulo);font-stretch:var(--larg-titulo);letter-spacing:-.045em;line-height:.88;white-space:nowrap}
+.nota{position:absolute;font-size:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.balao{position:absolute;padding:46px 54px 52px;font-size:84px;line-height:1.02;font-weight:700;font-stretch:88%;letter-spacing:-.025em}
+.balao.vem{background:var(--claro);border-radius:12px 56px 56px 56px;transform-origin:0 0}
+.balao.vai{background:var(--tinta);color:var(--claro);border-radius:56px 12px 56px 56px;transform-origin:100% 0}
+.fita{position:absolute;height:112px;--l:0}
+.fita .corpo{position:absolute;left:0;top:14px;height:84px;background:var(--fita);clip-path:inset(0 calc(100% - var(--l)*1px) 0 0)}
+.fita .corpo svg{position:absolute;inset:0;overflow:visible}
+.fita .gancho{position:absolute;left:-13px;top:0;width:18px;height:112px;background:var(--tinta);border-radius:3px}
+.fita .caixa{position:absolute;left:0;top:-128px;width:252px;height:252px;transform:translateX(calc(var(--l)*1px - 18px))}

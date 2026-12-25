@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Padrão Trena: exemplo</title>
+<!-- Conceito: a demora para responder é uma distância. A trena estica a cada trabalho manual e recolhe na virada. Situação fictícia. -->
+<link rel="stylesheet" href="padrao-trena.css">
+<style>
+body{width:1080px;height:1920px}
+#planta{position:absolute;left:-200px;top:-700px;width:5200px;height:3400px;fill:none;stroke:var(--linha);stroke-width:14}
+#planta .fina{stroke-width:5}
+#fita{left:150px;top:1180px}
+.grande{font-size:196px}
+#p1{left:76px;top:560px;width:830px}
+#total{left:76px;top:300px;font-size:216px}
+#fecho{background:var(--fita)}
+#fim{left:76px;top:560px;font-size:200px;transform-origin:0 50%}
+</style><body>
+<div id="quadro" class="cheio"><div id="mundo" class="cheio">
+<svg id="planta" viewBox="-200 -700 5200 3400">
+ <path d="M-60 120H4500V1760H-60ZM1020 120V620M1020 900V1760M2180 120V760M2180 1040V1500M3320 120V560M3320 860V1760"/>
+ <path class="fina" d="M1020 620A280 280 0 0 1 1300 900H1020M2180 760A280 280 0 0 0 1900 1040H2180M3320 560A300 300 0 0 1 3620 860H3320M340 108V132M860 108V132M1380 108V132M1840 108V132M2520 108V132M3040 108V132M340 120H860M1380 120H1840M2520 120H3040M3700 1772V1748M4240 1772V1748"/>
+ <path class="fina" d="M80 1420H520V1680H80ZM80 1520H520M1140 1500H1560V1760M1240 1500V1760M2320 1460H2880V1760M2320 1560H2880M2600 1460V1560M3480 1440H3900V1760M3480 1440V1760M3690 1600m-70 0a70 70 0 1 0 140 0a70 70 0 1 0 -140 0"/>
+</svg>
+<p class="nota" id="h1" style="left:80px;top:496px">22:14</p><div id="p1" class="balao vem" data-ler>Oi! O apê de 2 quartos ainda está disponível?</div>
+<div id="fita" class="fita"></div>
+<div id="e1"><p class="nota" style="left:1168px;top:560px">08:30</p><h2 class="titulo grande" id="t1" style="left:1162px;top:640px" data-ler>Anotou<br>no papel</h2></div>
+<div id="e2"><p class="nota" style="left:2338px;top:560px">09:10</p><h2 class="titulo grande" id="t2" style="left:2332px;top:640px" data-ler>Digitou<br>o número</h2></div>
+<div id="e3"><p class="nota" style="left:3478px;top:560px">11:45</p><h2 class="titulo grande" id="t3" style="left:3472px;top:640px" data-ler>Errou um<br>dígito</h2></div>
+<p class="nota" id="h2" style="left:820px;top:1330px">22:15</p><div id="r1" class="balao vai" style="left:176px;top:1392px;width:760px" data-ler>Está sim! Sábado, 10h ou 15h?</div>
+</div>
+<h1 id="total" class="titulo" data-ler>13 horas<br>até a<br>resposta</h1>
+<div id="fecho" class="cheio"><h1 id="fim" class="titulo" data-ler>Encurte<br>essa<br>distância</h1></div>
+</div>
+<script src="../scripts/motor.js"></script><script src="../scripts/padrao-trena.js"></script>
+<script>
+const {anima,camera,som,vida,fala}=Motion,T=Trena;
+Motion.video({dur:15,fps:30,w:1080,h:1920});
+T.monta('#fita',{comp:4100,passo:120});
+// 1. A mensagem chega e a fita engata nela.
+camera(0,{x:540,y:960,z:[1.1,1]},1.9,'suave'); anima('#p1',{s:[.72,1]},-.08,.6,'mola'); som('estalo',.02); anima('#h1',{op:[.2,1]},0,.3);
+fala(0,1.9,'Oi! O apê de 2 quartos ainda está disponível?'); anima('#fita',{'--l':[0,250]},.35,.7,'saida');som('toque',.5);som('toque',.62);
+// 2. Três trabalhos manuais, cada puxada mais curta. A câmera anda com a caixa.
+const para=[[1.95,1560,1620,.8],[3.85,2730,2790,.72],[5.6,3840,3930,.62]];
+para.forEach(([em,l,x,d],i)=>{camera(em-.04,{x},d+.12,'ambos');T.puxa('#fita',l,em,d);T.tranco(em+d,10);vida('#e'+(i+1),em+d*.45);T.titulo('#t'+(i+1),em+d*.5);
+ anima(document.querySelector('#e'+(i+1)+' .nota'),{op:[0,1]},em+d*.6,.25,'suave');camera(em+d+.12,{z:1.02},1,'suave');if(i<2)camera(para[i+1][0]-.04,{z:1},.8)});
+fala(2.6,3.8,'Anotou no papel.');fala(4.4,5.5,'Digitou o número.');fala(6.1,7.3,'Errou um dígito.');
+// 3. Afasta e mostra a distância inteira.
+camera(7.35,{x:2160,y:420,z:.232},.95,'ambos');som('sobe',7.45,.8);['#e1','#e2','#e3','#p1','#h1'].forEach(e=>anima(e,{op:[1,0]},7.4,.35,'suave'));
+anima('#planta',{op:[1,.75]},7.4,.5);vida('#total',7.9,10.35);T.titulo('#total',8.0,.09);som('baque',8.25,.7);fala(8,10,'13 horas até a resposta.');camera(8.4,{z:.222},1.8,'linear');
+// 4. Silêncio e recolhe. Volta para a mensagem, agora com resposta.
+T.some('#total',10.05);const bate=T.recolhe('#fita',560,10.15,.45);camera(10.15,{x:540,y:1160,z:1},.52,'entrada');T.tranco(bate+.06,30);anima(['#p1','#h1'].map(s=>document.querySelector(s)),{op:1},10.3,.2);
+vida('#r1',10.85);vida('#h2',10.85);T.balao('#r1',10.85);anima('#h2',{op:[0,1]},11,.25);fala(10.9,12.6,'Está sim! Sábado, 10h ou 15h?');camera(10.75,{z:1.03},2,'suave');
+// 5. A cor da fita toma tudo.
+T.inunda('#fecho',838,966,12.7);som('sopro',12.65);T.titulo('#fim',12.95,.1);som('baque',13.1,.8);fala(12.9,15,'Encurte essa distância.');anima('#fim',{s:[1,1.03]},13,2,'linear');
+</script></body></html>

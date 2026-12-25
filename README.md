@@ -1,6 +1,6 @@
 # Time de Agentes: vídeo, site, app, marketing e vendas no Claude
 
-Um Diretor e 20 especialistas que trabalham em português. Você diz o que precisa, eles preparam, você aprova. Nada é publicado, enviado ou pago sem o seu ok.
+Um Diretor e 21 especialistas que trabalham em português. Você diz o que precisa, eles preparam, você aprova. Nada é publicado, enviado ou pago sem o seu ok.
 
 ## Comece em três passos
 
@@ -28,6 +28,7 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | "Quero um vídeo para a empresa" | Briefing, roteiro, folha de produção e o que gravar |
 | "Clona a minha voz" | Autorização, roteiro da gravação e ficha de teste |
 | "Vendo site e vídeo juntos ou separados?" | As duas versões, com a conta aberta |
+| "Quebra a cabeça comigo nessa conversa" | A dor que ninguém falou, três saídas e o teste da semana |
 | "Time hoje" | Três prioridades e o que espera você |
 
 ## O time
@@ -54,9 +55,10 @@ Ou abra este repositório no Claude Code (macOS, Linux ou nuvem): o time já car
 | **prospector** | Conta, gatilho, primeira mensagem, cadência |
 | **closer** | Reunião, proposta, negociação, follow-up |
 | **especialista-marca** | Registro e renovação no INPI |
+| **imobiliario** | Construtora, imobiliária e corretor: dor, pauta, vídeo, stand e regra de anúncio |
 | **revisor** | Última porta: número sem fonte e promessa não passam |
 
-São 31 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
+São 33 skills em [`skills/`](skills/). O Diretor escolhe a certa; você não precisa decorar nenhuma.
 
 ## As travas
 
@@ -73,8 +75,9 @@ Três fichas guiam tudo: **negócio**, **jeito de falar** e **o que não pode di
 | Script | Resultado | Precisa de |
 |---|---|---|
 | `video-motion/scripts/render_motion.js` | Animação em mp4, com desfoque de movimento e efeitos sonoros | Node, Playwright, ffmpeg |
+| `video-motion/scripts/foto_viva.py` | Foto vira plano de câmera, com profundidade | Python, OpenCV, ffmpeg |
 | `carrossel-sete/scripts/render_carrossel.js` | PNGs 1080x1350 | Node, Playwright |
-| `edicao-video/scripts/editar.py` | Corte de pausas e legenda no vídeo | Python, ffmpeg |
+| `edicao-video/scripts/editar.py` | Corte de pausas, zoom, legenda e volume | Python, ffmpeg |
 | `revisao-final/scripts/checar_peca.py` | Lista de trechos suspeitos | Python |
 
 Sem esses programas, o time entrega roteiro e plano de edição para CapCut ou Canva.

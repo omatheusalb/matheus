@@ -7,7 +7,7 @@ description: "Motion design para vídeo: conceito, storyboard, tipografia em mov
 
 **Antes de tudo:** chame a skill `memoria` e use as fichas do negócio. Se ela já foi aberta nesta conversa, siga.
 
-Texto que aparece e some é slide. Motion é quando o movimento conta a história. Leia `references/motion-design.md` antes de desenhar.
+Texto que aparece e some é slide. Motion é quando o movimento conta a história. Leia `references/motion-design.md` antes de desenhar e `references/padrao-trena.md`, que é a identidade de movimento do time. Ela vale em todo vídeo; para cliente, muda cor, fonte e objeto, e o jeito de mover continua.
 
 ## 1. Conceito em três linhas
 
@@ -31,7 +31,7 @@ De 4 a 7 momentos, 10 a 40 segundos.
 
 ## 3. Direção
 
-Duas fontes no máximo, três cores, uma delas só para o que importa. Decida o caráter do movimento em uma palavra (seco, elástico, pesado, leve) e use as mesmas curvas no vídeo todo. Padrão da marca vem da memória ou do `diretor-arte`.
+Duas fontes no máximo, três cores, uma delas só para o que importa. O caráter, as curvas, os tempos e as transições vêm do padrão Trena. Só fuja dele quando a memória trouxer o padrão de um cliente. Recebeu referência nova? Siga o fim de `references/padrao-trena.md`.
 
 ## 4. Produza
 
@@ -46,6 +46,8 @@ node scripts/render_motion.js video.html final.mp4              # com desfoque e
 Acrescente `--voz arquivo` e `--trilha arquivo` quando houver. `--fino` deixa o desfoque mais liso e dobra o tempo.
 
 Sem terminal: entregue storyboard, tempos, curvas e textos para montar no CapCut, After Effects ou Canva.
+
+**Foto parada vira plano de câmera** com `scripts/foto_viva.py`, com frente e fundo separados. Os planos saem prontos para a edição.
 
 ## 5. Critique antes de mostrar
 

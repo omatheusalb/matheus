@@ -53,6 +53,7 @@ Defina uma vez e guarde na memória: duas fontes, três cores, um tipo de foto, 
 - Lê sem zoom? O contraste segura no sol?
 - Tapando o logo, ainda parece da marca?
 - Sobrou enfeite sem função? Tire.
+- Parece modelo pronto? Confira os sinais visuais do teste de cara de IA, na skill `revisao-final`.
 - Cortado na grade do perfil, ainda faz sentido?
 
 ## Entregue

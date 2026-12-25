@@ -3,7 +3,9 @@
 
   python3 editar.py silencios entrada.mp4 saida.mp4 [--min 0.6] [--ruido=-34dB] [--folga 0.12]
   python3 editar.py silencios entrada.mp4 --so-listar
+  python3 editar.py zoom entrada.mp4 saida.mp4 --em 3.2-4.8 --em 9-10.5 [--forca 1.14] [--altura 0.38]
   python3 editar.py legenda entrada.mp4 fala.srt saida.mp4
+  python3 editar.py volume entrada.mp4 saida.mp4 [--alvo -14]
 """
 import argparse
 import json
@@ -57,6 +59,11 @@ def trechos_com_fala(arq, dur, minimo, ruido, folga):
     return manter
 
 
+def emenda(d, f=0.02):
+    """Sobe e desce o som em 20 ms: sem isso, cada corte dá um estalo."""
+    return f"afade=t=in:d={f},afade=t=out:st={max(0, d - f):.3f}:d={f}"
+
+
 def silencios(o):
     dur, audio = sondar(o.entrada)
     if not audio:
@@ -74,7 +81,7 @@ def silencios(o):
         sys.exit("Falta o arquivo de saída (ou use --so-listar).")
     proteger(o.entrada, o.saida)
     p = "".join(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];"
-                f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(manter))
+                f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,{emenda(b - a)}[a{i}];" for i, (a, b) in enumerate(manter))
     p += "".join(f"[v{i}][a{i}]" for i in range(len(manter))) + f"concat=n={len(manter)}:v=1:a=1[v][a]"
     rodar(["ffmpeg", "-y", "-v", "error", "-i", o.entrada, "-filter_complex", p, "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
@@ -97,6 +104,43 @@ def legenda(o):
     print(f"Pronto: {o.saida}")
 
 
+def zoom(o):
+    dur, _ = sondar(o.entrada)
+    proteger(o.entrada, o.saida)
+    quando = []
+    for x in o.em:
+        m = re.fullmatch(r"([\d.]+)-([\d.]+)", x)
+        if not m or not 0 <= float(m[1]) < float(m[2]) or float(m[1]) >= dur:
+            sys.exit(f"Trecho inválido: {x}. Use início-fim em segundos, dentro do vídeo: --em 3.2-4.8")
+        quando.append(f"gte(t,{m[1]})*lt(t,{m[2]})")
+    if not 1.02 <= o.forca <= 2 or not 0 <= o.altura <= 1:
+        sys.exit("--forca vai de 1.02 a 2 e --altura de 0 a 1.")
+    f = (f"[0:v]split[a][b];[b]crop=trunc(iw/{o.forca}/2)*2:trunc(ih/{o.forca}/2)*2:(iw-ow)/2:min(max(ih*{o.altura}-oh/2\\,0)\\,ih-oh)[c];"
+         f"[c][a]scale2ref=flags=lanczos[z][f];[f][z]overlay=enable='{'+'.join(quando)}'[v]")
+    rodar(["ffmpeg", "-y", "-v", "error", "-i", o.entrada, "-filter_complex", f, "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "19",
+           "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", o.saida])
+    print(f"Pronto: {o.saida}. Zoom em {len(quando)} trecho(s).")
+
+
+def volume(o):
+    _, audio = sondar(o.entrada)
+    if not audio:
+        sys.exit("O vídeo não tem áudio.")
+    proteger(o.entrada, o.saida)
+    base = f"loudnorm=I={o.alvo}:TP=-1.5:LRA=11"
+    def medir(arq):
+        log = rodar(["ffmpeg", "-hide_banner", "-nostats", "-i", arq, "-vn", "-af", base + ":print_format=json", "-f", "null", "-"]).stderr
+        return json.loads(log[log.rindex("{"):log.rindex("}") + 1])
+    m = medir(o.entrada)
+    if "inf" in m["input_i"]:
+        sys.exit("O áudio está mudo.")
+    f = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+         f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    rodar(["ffmpeg", "-y", "-v", "error", "-i", o.entrada, "-map", "0:v", "-map", "0:a:0", "-c:v", "copy", "-af", f, "-ar", "48000",
+           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", o.saida])
+    print(f"Pronto: {o.saida}. Volume foi de {m['input_i']} para {medir(o.saida)['input_i']} LUFS.")
+
+
 def main():
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         sys.exit("Falta o ffmpeg no computador.")
@@ -110,6 +154,13 @@ def main():
     l = sub.add_parser("legenda")
     l.add_argument("entrada"); l.add_argument("srt"); l.add_argument("saida")
     l.set_defaults(f=legenda)
+    z = sub.add_parser("zoom")
+    z.add_argument("entrada"); z.add_argument("saida"); z.add_argument("--em", action="append", required=True)
+    z.add_argument("--forca", type=float, default=1.14); z.add_argument("--altura", type=float, default=0.38)
+    z.set_defaults(f=zoom)
+    v = sub.add_parser("volume")
+    v.add_argument("entrada"); v.add_argument("saida"); v.add_argument("--alvo", type=float, default=-14)
+    v.set_defaults(f=volume)
     o = ap.parse_args()
     o.f(o)
 

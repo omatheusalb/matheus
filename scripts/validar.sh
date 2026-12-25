@@ -49,12 +49,15 @@ passo "sem telefone, e-mail, CPF ou CNPJ" privacidade
 if [ "${1:-}" = "--midia" ]; then
   t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
   node skills/video-motion/scripts/render_motion.js skills/video-motion/assets/exemplo.html "$t/m.mp4" --rascunho >"$t/m.log" 2>&1 & a=$!
+  { node skills/video-motion/scripts/render_motion.js skills/video-motion/assets/exemplo-trena.html "$t/p.png" --folha && python3 skills/video-motion/scripts/foto_viva.py "$t/p.png" "$t/v.mp4" --dur 0.3 --formato 270x480 && test -s "$t/v.mp4"; } >"$t/p.log" 2>&1 & d=$!
   node skills/carrossel-sete/scripts/render_carrossel.js skills/carrossel-sete/assets/exemplo-carrossel.json "$t/c" >"$t/c.log" 2>&1 & b=$!
   { ffmpeg -y -v error -f lavfi -i testsrc=s=270x480:r=15:d=6 -f lavfi -i "sine=440:d=6,volume='if(between(t,2,4),0,1)':eval=frame" -shortest "$t/f.mp4" &&
     python3 skills/edicao-video/scripts/editar.py silencios "$t/f.mp4" "$t/l.mp4" &&
-    python3 -c "import subprocess,sys;d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',sys.argv[1]]));sys.exit(not 3.9<d<4.6)" "$t/l.mp4"; } >"$t/e.log" 2>&1 & c=$!
+    python3 -c "import subprocess,sys;d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',sys.argv[1]]));sys.exit(not 3.9<d<4.6)" "$t/l.mp4" &&
+    python3 skills/edicao-video/scripts/editar.py zoom "$t/l.mp4" "$t/z.mp4" --em 1-2 && python3 skills/edicao-video/scripts/editar.py volume "$t/z.mp4" "$t/w.mp4"; } >"$t/e.log" 2>&1 & c=$!
   wait $a && ! grep -q Aviso "$t/m.log" && ok "vídeo" || { erro "vídeo"; cat "$t/m.log"; }
+  wait $d && ! grep -q "legível" "$t/p.log" && ok "padrão Trena e foto viva" || { erro "padrão Trena e foto viva"; cat "$t/p.log"; }
   wait $b && [ "$(ls "$t/c" | wc -l)" = 7 ] && ok "carrossel" || { erro "carrossel"; cat "$t/c.log"; }
-  wait $c && ok "corte de pausas" || { erro "corte de pausas"; cat "$t/e.log"; }
+  wait $c && ok "corte, zoom e volume" || { erro "corte, zoom e volume"; cat "$t/e.log"; }
 fi
 [ $falhas = 0 ] && echo "Tudo certo." || { echo "$falhas item(ns) para corrigir."; exit 1; }

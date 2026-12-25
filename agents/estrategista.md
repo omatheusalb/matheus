@@ -7,6 +7,7 @@ skills:
   - montar-oferta
   - meta-em-vendas
   - pacotes-de-servico
+  - cacador-de-dores
   - memoria
 ---
 

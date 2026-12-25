@@ -19,11 +19,14 @@ Primeiro decida: **anúncio ou perfil?** Um tema serve aos dois, mas cada um ped
 | Pedido | Uma ação de compra | Uma ação social |
 | O que medir | Conversa que serve, por real gasto | Quantos enviaram, de cada cem alcançados |
 
+Depois escolha a estrutura em `references/estruturas-e-ganchos.md`: cena e virada, erro visto de fora, dois caminhos, teste na hora, objeção ou lista.
+
 ## Escreva
 
 - Uma ideia por vídeo. Escreva em uma frase antes do roteiro.
 - Conte 2,5 palavras por segundo: 30 s são cerca de 75 palavras.
 - Comece com algo acontecendo. Logo e saudação ficam de fora.
+- Abra uma pergunta no começo e responda só no fim. Ligue as cenas com "mas" ou "por isso", nunca com "e depois".
 - Fala curta, de conversa. O texto na tela resume, não repete.
 - Troque plano, ângulo ou texto antes de o olho cansar: três segundos é um bom ritmo de anúncio.
 
@@ -36,8 +39,8 @@ Para quem:            Ideia única:
 GANCHOS
 A)            B)            C)
 
-| Tempo | Cena | Fala | Tela |
-|---|---|---|---|
+| Tempo | Cena | Movimento | Fala | Tela | Som | Por que a pessoa fica |
+|---|---|---|---|---|---|---|
 
 LEGENDA:
 CENÁRIO E EDIÇÃO: lugar, luz, som, ritmo, trilha
@@ -52,6 +55,8 @@ AÇÃO DE HOJE:
 - Um corpo só e três aberturas, sem trocar de cenário.
 - Deixe livres o topo, a base e as laterais, onde o aplicativo põe botões. Confira a área segura atual da plataforma.
 - Tela de sistema só com dados fictícios.
+
+Leia em voz alta com cronômetro antes de gravar. Depois passe pelo teste de cara de IA da skill `revisao-final`.
 
 ## Teste
 

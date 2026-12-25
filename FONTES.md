@@ -44,6 +44,35 @@ A ideia de um time com Diretor e especialistas também é vendida por outros cri
 
 Tempos, passos e notas de corte na skill são pontos de partida de trabalho.
 
+## Skills abertas estudadas em 25 de dezembro de 2026
+
+Nada foi copiado inteiro nem instalado. As ideias foram adaptadas e reescritas em português. Os scripts daqui são próprios.
+
+| Repositório | Licença | O que ensinou |
+|---|---|---|
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) `a89c127` | Apache 2.0 | Direção que liga as cenas, corte no movimento, legenda |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) `d77a9fc` | MIT | Curva e tempos fixos como identidade |
+| [browser-use/video-use](https://github.com/browser-use/video-use) `43cfc56` | MIT | O som manda no corte, conferência em cada emenda |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) `52e78c7` | MIT | Decupagem de referência, ganchos, força da evidência |
+| [blader/humanizer](https://github.com/blader/humanizer) `772ddef` | MIT | Sinais de texto de IA |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `bada7b7` | MIT | Texto com detalhe próprio |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) `9af7bfd` | MIT | Entrevista sobre fato passado, da dor ao teste |
+| [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | MIT | Descrição de imóvel sem dizer quem deve morar |
+
+Ficaram de fora, por licença ausente ou que proíbe uso comercial: remotion-dev/skills, vercel-labs/agent-skills e deanpeters/Product-Manager-Skills.
+
+## Mercado imobiliário
+
+Consulta por busca. As páginas oficiais não abriram. Confira no original.
+
+| Tema | Fonte |
+|---|---|
+| Inscrição do corretor em toda propaganda e autorização para anunciar | [Decreto 81.871/1978](https://www.planalto.gov.br/ccivil_03/decreto/antigos/d81871.htm) |
+| Vedação de anunciar sem autorização escrita | [Lei 6.530/1978](https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-6530-12-maio-1978-365766-normaatualizada-pl.html) |
+| Registro da incorporação e cartório no anúncio | [Lei 4.591/1964, art. 32](https://www.legjur.com/legislacao/art/LEI_00045911964-32) e [apresentação da CBIC](https://cbic.org.br/juridico/wp-content/uploads/sites/24/2023/09/painel-ii-melhim-chalhub.pdf) |
+
+As dores do setor na skill são hipóteses para perguntar, sem pesquisa por trás.
+
 ## Técnicas de venda
 
 - SPIN: Neil Rackham, *SPIN Selling*, 1988.
@@ -51,6 +80,7 @@ Tempos, passos e notas de corte na skill são pontos de partida de trabalho.
 - Indecisão e limite de opções: Dixon e McKenna, *The JOLT Effect*, 2022.
 - Dar nome à emoção e aceitar o "não": Chris Voss, *Never Split the Difference*, 2016.
 - Interesse em vez de posição: Fisher e Ury, *Getting to Yes*, 1981.
+- Perguntar sobre o passado, não sobre a ideia: Rob Fitzpatrick, *The Mom Test*, 2013.
 - Influência: Robert Cialdini, *Influence*, edição de 2021.
 
 ## Números de trabalho, sem pesquisa por trás
