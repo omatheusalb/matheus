@@ -7,6 +7,11 @@
       "name": "time-de-agentes",
       "source": "./",
       "description": "Diretor e 21 especialistas de vídeo, clone de IA, site, aplicativo, marketing e vendas, com aprovação obrigatória antes de publicar, enviar ou gastar."
+    },
+    {
+      "name": "design-de-sites",
+      "source": "./plugins/design-de-sites",
+      "description": "Skills de design para produção de sites: direção visual, landing page, site premium com scroll, animação e revisão de interface."
     }
   ]
 }

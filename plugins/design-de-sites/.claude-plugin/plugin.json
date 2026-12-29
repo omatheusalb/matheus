@@ -1,0 +1,10 @@
+{
+  "name": "design-de-sites",
+  "displayName": "Design de Sites",
+  "version": "1.0.0",
+  "description": "Skills de design para produção de sites: direção visual, landing page, site premium com scroll, animação e revisão de interface.",
+  "author": { "name": "omatheusalb" },
+  "repository": "https://github.com/omatheusalb/matheus",
+  "license": "MIT",
+  "keywords": ["site", "landing-page", "design", "animacao", "portugues"]
+}
